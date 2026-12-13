@@ -1,0 +1,12 @@
+# Keep local notes and export files out of the repository.
+/RESUME*.md
+/private/
+/scratch/
+/.env
+.env.*
+*.local
+*.log
+*.zip
+node_modules/
+.DS_Store
+Thumbs.db

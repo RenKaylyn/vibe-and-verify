@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leave a Handoff"
+  short_description: "Save a tested starting point for the next session"
+  default_prompt: "Use $leave-a-handoff to leave a short restart note with the first check to run."

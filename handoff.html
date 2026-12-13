@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Next Session · Vibe &amp; Verify</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#152f38; --green:#146354; --paper:#fffcf2; --line:#c9d4ce; --muted:#49615e }
+body { margin:0; color:var(--ink); background:#f3f5ef; font:16px/1.5 system-ui,sans-serif }
+main { width:min(1100px,92%); margin:auto; padding:30px 0 }
+header, .bar, .actions, .brand { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header,.bar { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding-bottom:19px }
+.brand { font-weight:800; letter-spacing:-.03em; font-size:19px }
+small,.eyebrow { font:700 12px/1.5 Consolas,monospace; text-transform:uppercase; letter-spacing:.09em }
+small { color:var(--muted) }
+h1 { font:normal clamp(40px,5vw,63px)/1 Georgia,serif; letter-spacing:-.055em; margin:32px 0 8px }
+p { margin:0; color:var(--muted) }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:6%; margin-top:32px; align-items:start }
+.bar { margin-bottom:20px }
+h2 { font-size:19px; margin:0; letter-spacing:-.03em }
+label,summary { font-size:15px; font-weight:700 }
+textarea { display:block; resize:vertical; width:100%; min-height:63px; margin:6px 0 15px; padding:10px 12px; font:15px/1.45 system-ui,sans-serif; color:var(--ink); background:white; border:1px solid #afbeb8; border-radius:8px }
+textarea::placeholder { color:#607570 }
+button,summary { cursor:pointer }
+button { border:1px solid #a3b6ae; border-radius:8px; background:transparent; font:650 14px/1.3 system-ui,sans-serif; padding:11px 16px; color:var(--green) }
+button:hover:enabled { background:#dfebe2 }
+button.primary { background:var(--green); color:white; border-color:var(--green) }
+button.primary:hover:enabled { background:#0e4b40 }
+button:disabled { opacity:.55; cursor:default }
+button#example { padding:8px 12px }
+:focus-visible { outline:3px solid #ce570e; outline-offset:3px }
+details { margin:20px 0; border-top:1px dashed #afbeb8; padding-top:14px }
+details p, #status,.hint { font-size:14px; margin:7px 0 }
+.note { background:var(--paper); border:1px solid #d7d5c5; border-top:6px solid var(--green); border-radius:5px; padding:26px; box-shadow:0 5px 0 #e4e5d9,0 10px 25px #2237280b }
+.eyebrow { color:var(--green); border-bottom:1px solid #d7d5c5; padding-bottom:15px; display:flex; justify-content:space-between }
+.eyebrow span { color:#905025 }
+pre { font:15px/1.6 Consolas,monospace; min-height:255px; white-space:pre-wrap; overflow-wrap:anywhere; margin:22px 0 4px; tab-size:2 }
+#empty { margin:26px 0; min-height:226px; font:italic 24px/1.4 Georgia,serif }
+.actions { margin:23px 0 10px }
+#status { font-weight:650; color:var(--green) }
+@media(max-width:760px) {
+  .grid { grid-template-columns:100%;gap:18px }
+  main { padding-top:18px }
+  h1 { margin-top:24px }
+  .note { padding:18px }
+  pre,#empty { min-height:100px }
+}
+@media print {
+  header,h1,main>p,.editor,.actions,#status,.hint,.eyebrow,#empty { display:none }
+  main,.grid,.note { display:block; margin:0; padding:0; width:100%; border:0; box-shadow:none; background:white }
+  pre { color:black }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect width="36" height="36" fill="#146354" rx="9"/><path d="M7 10l8 16L29 8" fill="none" stroke="#fffdf3" stroke-width="4"/><circle cx="26" cy="25" r="4" fill="#ffb25e"/></svg>Vibe &amp; Verify</div>
+  <small>Offline &nbsp; / &nbsp; No autosave</small>
+</header>
+<h1>Next Session</h1>
+<p>Leave a note you can pick up tomorrow. Copy or download it before closing this tab.</p>
+<div class="grid">
+  <section class="editor" aria-label="Write the note">
+    <div class="bar"><h2>Session notes</h2><button id="example">Try an example</button></div>
+    <label for="goal">What were you building?</label>
+    <textarea rows="2" id="goal" autocomplete="off" placeholder="The outcome you want"></textarea>
+    <label for="state">Where did you stop?</label>
+    <textarea rows="2" id="state" autocomplete="off" placeholder="What changed and where to find it"></textarea>
+    <label for="check">What did you actually check?</label>
+    <textarea rows="2" id="check" autocomplete="off" placeholder="Steps and results, or what you skipped"></textarea>
+    <label for="next">What should happen next?</label>
+    <textarea rows="2" id="next" autocomplete="off" placeholder="One action and how to tell it worked"></textarea>
+    <details>
+      <summary>Scratchpad · excluded from the note</summary>
+      <p>Visible on this screen. Keep secrets out of the page.</p>
+      <label for="scratch">Loose thoughts</label>
+      <textarea rows="3" id="scratch" autocomplete="off"></textarea>
+    </details>
+  </section>
+  <section aria-label="Export the note">
+    <div class="note">
+      <div class="eyebrow">Markdown preview <span>RESUME.md</span></div>
+      <p id="empty">Start with any field, or try the example to see a finished handoff.</p>
+      <pre id="preview" tabindex="0" hidden></pre>
+    </div>
+    <div class="actions">
+      <button id="copy" class="primary" disabled>Copy note</button>
+      <button id="save" disabled>Download .md</button>
+    </div>
+    <p class="hint">Review the preview before sharing. The four main fields are included as typed, including links and Markdown.</p>
+    <p id="status" role="status"></p>
+  </section>
+</div>
+</main>
+<script>
+const fields = [
+  ['goal', 'Goal'], ['state', 'Current state'],
+  ['check', 'Verified or still unchecked'], ['next', 'Next step']
+];
+
+function formatNote(values) {
+  const sections = [];
+  for (const [id, label] of fields) {
+    const value = values[id]?.trim();
+    if (value) sections.push('## ' + label + '\n\n' + value);
+  }
+  return sections.length ? '# Next session\n\n' + sections.join('\n\n') + '\n' : '';
+}
+
+const byId = id => document.getElementById(id);
+const preview = byId('preview');
+const message = byId('status');
+const example = {
+  goal: 'Keep blank titles out of a reading list.',
+  state: 'The form in index.html now trims titles before adding a row.',
+  check: 'Three spaces added no rows. “A B” added one row. Import is untested.',
+  next: 'Import a sample with one blank title and one valid title. Expect one row.'
+};
+
+function render() {
+  const values = Object.fromEntries(fields.map(([id]) => [id, byId(id).value]));
+  const note = formatNote(values);
+  preview.textContent = note;
+  preview.hidden = !note;
+  byId('empty').hidden = Boolean(note);
+  byId('copy').disabled = byId('save').disabled = !note;
+  message.textContent = '';
+  return note;
+}
+for (const [id] of fields) byId(id).addEventListener('input', render);
+byId('example').onclick = () => {
+  const isExample = fields.every(([id]) => byId(id).value === example[id]);
+  if (!isExample && fields.some(([id]) => byId(id).value) &&
+      !confirm('Replace your four session fields with sample text? Your scratchpad will stay.')) return;
+  for (const [id] of fields) byId(id).value = isExample ? '' : example[id];
+  render();
+};
+function labelExample() {
+  byId('example').textContent = fields.every(([id]) => byId(id).value === example[id])
+    ? 'Clear example' : 'Try an example';
+}
+byId('example').addEventListener('click', labelExample);
+for (const [id] of fields) byId(id).addEventListener('input', labelExample);
+
+byId('copy').onclick = async () => {
+  const note = render();
+  if (!note) return;
+  try {
+    await navigator.clipboard.writeText(note);
+    message.textContent = 'Note copied.';
+  } catch {
+    preview.focus();
+    const range = document.createRange();
+    range.selectNodeContents(preview);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    message.textContent = 'Copy the selected text manually or download the file.';
+  }
+};
+byId('save').onclick = () => {
+  const note = render();
+  if (!note) return;
+  const file = new Blob([note], {type:'text/markdown;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'RESUME.md';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  message.textContent = 'Download requested. Check your browser for RESUME.md.';
+};
+window.addEventListener('pageshow', render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prove the Fix"
+  short_description: "Turn a reported bug into a before-and-after check"
+  default_prompt: "Use $prove-the-fix to reproduce this bug and verify the smallest fix."

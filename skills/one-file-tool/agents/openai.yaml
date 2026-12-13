@@ -1,0 +1,4 @@
+interface:
+  display_name: "One-File Tool"
+  short_description: "Build a single HTML tool that works offline"
+  default_prompt: "Use $one-file-tool to make an offline reading list I can open directly."

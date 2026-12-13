@@ -1,0 +1,4 @@
+interface:
+  display_name: "Share the Pattern"
+  short_description: "Turn a private technique into a fictional example"
+  default_prompt: "Use $share-the-pattern to explain this technique with a new, unrelated example."
