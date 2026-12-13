@@ -1,0 +1,43 @@
+name: "Report a problem"
+description: "Share repeatable steps for a problem with a tool, guide or skill."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional examples. Leave out private code, personal data, account details and raw transcripts."
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "Where did it happen?"
+      description: "Name the file or skill and the relevant browser or tool."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "How can we repeat it?"
+      description: "Give the shortest steps with made-up inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-3
+    attributes:
+      label: "What did you expect?"
+      description: "Describe the result you wanted."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-4
+    attributes:
+      label: "What happened instead?"
+      description: "Summarize the behavior without pasting private logs."
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I reviewed this submission and can share it publicly."
+          required: true

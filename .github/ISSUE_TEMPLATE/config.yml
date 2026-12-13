@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask for help with your own project
+    url: https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/help-me-i-m-stuck
+    about: Get help with an example you can safely show in public.
+  - name: Join the one-file challenge
+    url: https://github.com/RenKaylyn/vibe-and-verify/discussions/1
+    about: Post a tiny build or suggest a test for someone else.

@@ -1,6 +1,31 @@
+![Vibe & Verify — Build together. Learn together. Verify together.](assets/banner.svg)
+
 # Vibe & Verify
 
-Four coding skills and a pocket-sized handoff tool for anyone who has reopened a project and wondered, *“Wait, did we actually test that?”*
+A community for people who build with AI. If you've ever watched an assistant announce “Fixed!” while the same bug stared back at you, you're in the right place.
+
+**[Say hello](https://github.com/RenKaylyn/vibe-and-verify/discussions/2) · [Join the first challenge](https://github.com/RenKaylyn/vibe-and-verify/discussions/1) · [Ask for help](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/help-me-i-m-stuck)**
+
+Bring a question, a half-finished tool or a test that surprised you. First-time builders and experienced developers are equally welcome. Use whichever assistant you like. Keep your private projects private.
+
+## Challenge 01 · One tiny tool, one HTML file
+
+Pick an everyday chore. Build a tiny offline tool for it, then try to break it. A dinner picker that accidentally serves a blank line makes a great entry. Share what happened in [the challenge thread](https://github.com/RenKaylyn/vibe-and-verify/discussions/1). You can also suggest a test for another builder.
+
+[See the starter prompt and example checks](challenges/01-one-tiny-tool.md) · No deadline or code submission required.
+
+## Find your corner
+
+| Want to… | Join a discussion |
+| --- | --- |
+| Meet people and share progress | [Start Here](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/start-here) · [What Are You Building?](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/what-are-you-building) · [Small Wins](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/small-wins) |
+| Solve a problem together | [Help Me, I’m Stuck](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/help-me-i-m-stuck) · [The AI Broke It](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/the-ai-broke-it) |
+| Try a different approach | [Skills & Prompts](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/skills-prompts) · [Vibe Lab](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/vibe-lab) |
+| Shape the next project | [Somebody Should Build This](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/somebody-should-build-this) · [Community Polls](https://github.com/RenKaylyn/vibe-and-verify/discussions/categories/community-polls) |
+
+## Try the handoff tool
+
+Save the next person a long scroll through your chat history, even when that person is you.
 
 A useful session note can be three lines long.
 
@@ -10,7 +35,7 @@ A useful session note can be three lines long.
 
 That last line gives the next person a place to start, even if the next person is you.
 
-## Try it in a minute
+### Try it in a minute
 
 1. Save [handoff.html](handoff.html) to your computer and open it in a browser. If you're looking at source code, download the raw file first.
 2. Choose **Try an example**. Open the scratchpad and type `purple penguin`.
@@ -48,3 +73,13 @@ The [tests](handoff.test.mjs) run the page's JavaScript with simulated browser c
 ## A rule for sharing
 
 If someone can learn the trick from a fictional example, give them the fictional example. Start in a clean folder, invent the data, and include one test that would fail if the trick broke. Review the files and commit history that will actually travel with it.
+
+## Help build the toolkit
+
+[Check a printout](https://github.com/RenKaylyn/vibe-and-verify/issues/3), [write a short example](https://github.com/RenKaylyn/vibe-and-verify/issues/4) or [add a test](https://github.com/RenKaylyn/vibe-and-verify/issues/5). You can also [submit a skill, suggest an idea or report a problem](https://github.com/RenKaylyn/vibe-and-verify/issues/new/choose).
+
+**Community credits** · [Meet the contributors](CONTRIBUTORS.md). We recognize testing, documentation, useful answers and code. Let us know if you'd like a public credit.
+
+[How to contribute](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [MIT license](LICENSE) · [Community logo](assets/logo.svg)
+
+*Come for the vibes. Stay for the knowledge. Leave something useful behind.*

@@ -1,0 +1,36 @@
+name: "Propose an idea"
+description: "Suggest a small, concrete improvement to this toolkit."
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional examples. Leave out private code, personal data, account details and raw transcripts."
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "What gets in the way?"
+      description: "Describe who encounters this and what they are trying to do."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "What is the smallest useful change?"
+      description: "Describe a first version in a sentence or two."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-3
+    attributes:
+      label: "How would we check it?"
+      description: "Give one example of a successful outcome."
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I reviewed this submission and can share it publicly."
+          required: true

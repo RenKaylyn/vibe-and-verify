@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Vibe &amp; Verify</title>
+  <desc id="desc">Build together. Learn together. Verify together. A pair of smiling computer windows exchange a checkmark.</desc>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#c8d9cb"/></pattern>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="#fbf7e9"/>
+  <path d="M858 0H1256Q1280 0 1280 24V296Q1280 320 1256 320H858Z" fill="url(#grid)"/>
+  <g transform="translate(54 80)"><rect width="160" height="160" rx="39" fill="#116457"/>
+  <path d="M30 51 67 116 128 36" fill="none" stroke="#fffbee" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M121 83Q123 106 146 108Q123 110 121 133Q119 110 96 108Q119 106 121 83" fill="#ffbd65"/></g>
+  <text x="254" y="161" font-family="Georgia,serif" font-size="92" letter-spacing="-4" fill="#123c36">Vibe &amp; Verify</text>
+  <text x="257" y="221" font-family="Arial,sans-serif" font-size="25" fill="#21594f">Build together. Learn together. Verify together.</text>
+  <g stroke="#123c36" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-7 985 130)">
+      <rect x="880" y="58" width="201" height="150" rx="16" fill="#123c36"/>
+      <rect x="873" y="50" width="201" height="150" rx="16" fill="#92d5bf"/>
+      <path d="M874 85H1073M895 68h1m14 0h1m14 0h1M924 125v12m38-12v12m-29 18q11 12 22 0" fill="none"/>
+    </g>
+    <g transform="rotate(7 1110 188)">
+      <rect x="1020" y="124" width="190" height="141" rx="16" fill="#123c36"/>
+      <rect x="1013" y="116" width="190" height="141" rx="16" fill="#ffbd65"/>
+      <path d="M1014 151h188m-169-17h1m14 0h1m14 0h1m24 49v12m38-12v12m-29 17q11 13 22 0" fill="none"/>
+    </g>
+    <circle cx="1005" cy="177" r="36" fill="#fffdf4"/>
+    <path d="M989 177l12 12 20-26" fill="none" stroke-width="8" stroke="#116457"/>
+    <path d="M1143 33q-2 32-32 34 30 2 32 34 3-32 33-34-30-2-33-34Z" fill="#ffbd65" stroke-width="4"/>
+    <path d="M953 234l-16 27m-5-39-26 13m70 7-2 23" fill="none"/>
+  </g>
+</svg>

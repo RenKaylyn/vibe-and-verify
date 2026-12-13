@@ -1,0 +1,36 @@
+name: "Share a skill or prompt"
+description: "Suggest a reusable workflow and show one example you tried."
+title: "[Skill] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue will be public. Use fictional examples. Leave out private code, personal data, account details and raw transcripts."
+  - type: textarea
+    id: answer-1
+    attributes:
+      label: "What job does it do?"
+      description: "When should a builder reach for this?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer-2
+    attributes:
+      label: "How can we try it?"
+      description: "Paste your own skill or a short prompt with invented inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: answer-3
+    attributes:
+      label: "What happened?"
+      description: "Describe the result, how you checked it and one limitation."
+    validations:
+      required: true
+  - type: checkboxes
+    id: review
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I reviewed this submission and can share it publicly."
+          required: true
